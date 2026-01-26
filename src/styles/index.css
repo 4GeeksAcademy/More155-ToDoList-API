@@ -1,11 +1,59 @@
-/* 
+*{
+    background-color: #f8f8f8;
+    font-family: monospace;
+}
 
-    You can write your own styles here...
-    
-    
-    ...Or you can use the import command to include 
-    other sylesheets into your bunde as well, e.j:
-    
-    import 'relative/path/to/stylesheet.scss';
+.container{
+    color: rgb(136, 135, 135);
+    max-width: 400px;         
+    margin: 50px auto;        
+    padding: 20px;
+    border: 2px solid #ccc9c9;    
+    background-color: #f9f9f9; 
+    text-align: center;        
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1); 
+}
 
-*/
+h1{
+    color: rgb(231, 204, 208);
+    font-size: xx-larges;
+    padding-top: 30px;
+    text-align: center;
+}
+
+.delete-btn {
+  opacity: 0;
+  transition: opacity 0.3s ease-in-out;
+  border: none;
+}
+
+.delete-btn:hover{
+  opacity: 1;
+}
+
+.no-num {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.no-num li {
+  display: flex;           
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px;
+  border-bottom: 1px solid #ccc; 
+}
+
+.inputAdd {
+  border: none;            
+  outline: none;            
+  background: transparent;   
+  width: 100%;               
+  padding: 0;                
+  margin: 0;                         
+  color: inherit;  
+  padding: 10px;
+  border-bottom: 1px solid #ccc;
+  text-align: center;           
+}
