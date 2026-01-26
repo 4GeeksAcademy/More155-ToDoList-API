@@ -1,6 +1,8 @@
 *{
     background-color: #f8f8f8;
-    font-family: monospace;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-optical-sizing: auto;
+    font-style: normal;
 }
 
 .container{
@@ -8,23 +10,24 @@
     max-width: 400px;         
     margin: 50px auto;        
     padding: 20px;
-    border: 2px solid #ccc9c9;    
-    background-color: #f9f9f9; 
-    text-align: center;        
+    border: 2px solid #e6e2e2;    
+    background-color: #f9f9f9;      
     box-shadow: 0 4px 8px rgba(0,0,0,0.1); 
 }
 
 h1{
     color: rgb(231, 204, 208);
-    font-size: xx-larges;
     padding-top: 30px;
     text-align: center;
+    font-weight: 10;
+    font-size: 5rem;
 }
 
 .delete-btn {
   opacity: 0;
   transition: opacity 0.3s ease-in-out;
   border: none;
+  color: rgb(231, 204, 208);
 }
 
 .delete-btn:hover{
@@ -54,6 +57,11 @@ h1{
   margin: 0;                         
   color: inherit;  
   padding: 10px;
-  border-bottom: 1px solid #ccc;
-  text-align: center;           
+  border-bottom: 1px solid #ccc;        
+}
+
+.items-left{
+   font-size: smaller;
+   text-align: start;
+   padding: 10px;
 }

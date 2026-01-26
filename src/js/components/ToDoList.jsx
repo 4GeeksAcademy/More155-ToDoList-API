@@ -41,6 +41,10 @@ function ToDoList() {
 
         </li>)}
     </ol>
+    
+      <div className="items-left">
+        {tasks.length} items left
+      </div>
 
     </div>
   );
