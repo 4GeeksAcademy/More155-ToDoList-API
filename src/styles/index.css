@@ -65,3 +65,55 @@ h1{
    text-align: start;
    padding: 10px;
 }
+
+.user-input{
+  border: none;            
+  outline: none;            
+  background: transparent;   
+  width: 100%;               
+  padding: 0;                
+  margin: 0;                         
+  color: inherit;  
+  padding: 10px;
+  border-bottom: 1px solid #ccc;   
+}
+
+.container {
+  max-width: 500px;
+  margin: 2rem auto;
+}
+
+.user-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.user-input {
+  flex: 1;               
+  padding: 0.6rem 0.8rem;
+  font-size: 1rem;
+}
+
+.load-user,
+.delete-user {
+  padding: 0.6rem 0.9rem;
+  font-size: 0.9rem;
+  border: none;
+  cursor: pointer;
+  border-radius: 4px;
+  white-space: nowrap;    
+}
+
+.load-user {
+  background-color: #e5e7eb;
+}
+
+.delete-user {
+  background-color: rgb(231, 204, 208);
+}
+
+.user-controls {
+  justify-content: space-between;
+}

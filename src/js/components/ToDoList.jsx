@@ -1,62 +1,60 @@
 import { useEffect, useState } from "react";
 
 const API = "https://playground.4geeks.com/todo";
-const USERNAME = "morena";
-
-// User Operations: POST user by username, DELETE user by username, GET user by username, GET users
 
 function ToDoList() {
+
   const [tasks, setTasks] = useState([]);
   const [newTask, setNewTask] = useState("");
 
-    useEffect(() => {
-    // We create the user by POST method - Create User by username
-    createUser()
-      .finally(() => {
-        // We read the user info by GET method - Read User by username
-        getUser();
-        // We get all users info by GET method - Read Users by username
-        getUsers();
-      });
-  }, []);
+  const [username, setUsername] = useState("");
+  const [currentUser, setCurrentUser] = useState(null);
 
-  function createUser() {
-    return fetch(`${API}/users/${USERNAME}`, {
+  useEffect(() => {
+    if (!currentUser) return;
+
+    createUser(currentUser)
+      .finally(() => {
+        getUser(currentUser);
+      });
+  }, [currentUser]);
+
+  
+  function createUser(user) {
+    return fetch(`${API}/users/${user}`, {
       method: "POST"
     }).catch(err => console.log(err));
   }
 
-  function getUser() {
-    return fetch(`${API}/users/${USERNAME}`)
-      .then(res => res.json())
-      .then(data => setTasks(data.todos))
-      .catch(err => console.log(err));
-  }
-  
-  // needs a UseState in order to work :/ rn is only just one user 
-  function getUsers() {
-    return fetch(`${API}/users`)
-      .then(res => res.json())
-      .then(data => setUsers(data.users))
-      .catch(err => console.log(err));
+  function getUser(user) {
+    return fetch(`${API}/users/${user}`)
+      .then(res => {
+        if (!res.ok) throw new Error("User not found");
+        return res.json();
+      })
+      .then(data => setTasks(data.todos || []))
+      .catch(() => setTasks([]));
   }
 
-  // DELETE user by username (not on the UI), we only have one user so not necessary for now
   function deleteUser() {
-    return fetch(`${API}/users/${USERNAME}`, {
+    if (!currentUser) return;
+
+    return fetch(`${API}/users/${currentUser}`, {
       method: "DELETE"
     })
-      .then(() => setTasks([]))
+      .then(() => {
+        setTasks([]);
+        setCurrentUser(null);
+      })
       .catch(err => console.log(err));
   }
 
-  // Todo Operations: POST todos by username, PUT todos by id, DELETE todos by id
+  // todo operations
 
   function AddTask() {
-    if (!newTask.trim()) return;
+    if (!newTask.trim() || !currentUser) return;
 
-    // add task by POST method - Create User Todo by username
-    fetch(`${API}/todos/${USERNAME}`, {
+    fetch(`${API}/todos/${currentUser}`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
@@ -73,7 +71,6 @@ function ToDoList() {
   }
 
   function UpdateTask(task) {
-    // update the task using PUT method - Update User Todo by Id
     fetch(`${API}/todos/${task.id}`, {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
@@ -90,19 +87,54 @@ function ToDoList() {
   }
 
   function DeleteTask(id) {
-    // delete task using DELETE method - Delete Users Todo by Id
-    fetch(`${API}/todos/${id}`, { method: "DELETE" })
+    fetch(`${API}/todos/${id}`, {
+      method: "DELETE"
+    })
       .then(() => setTasks(tasks.filter(t => t.id !== id)))
       .catch(err => console.log(err));
   }
 
   return (
     <div className="container">
+      <div className="user-controls">
+        <input className="user-input"
+          type="text"
+          placeholder="Username"
+          value={username}
+          onChange={e => setUsername(e.target.value)}
+          onKeyDown={e => {
+            if (e.key === "Enter" && username.trim()) {
+              setCurrentUser(username.trim());
+            }
+          }}
+        />
+          <button className="load-user"
+          onClick={() => {
+            if (username.trim()) {
+              setCurrentUser(username.trim());
+            }
+          }}
+        >
+          Load user
+        </button>
+
+        {currentUser && (
+          <button className="delete-user" onClick={deleteUser}>
+            Delete user
+          </button>
+        )}
+      </div>
+
       <input
         className="inputAdd"
         type="text"
-        placeholder="What needs to be done?"
+        placeholder={
+          currentUser
+            ? "What needs to be done?"
+            : "Load a user to start"
+        }
         value={newTask}
+        disabled={!currentUser}
         onChange={e => setNewTask(e.target.value)}
         onKeyDown={e => e.key === "Enter" && AddTask()}
       />
@@ -123,14 +155,14 @@ function ToDoList() {
         ))}
       </ol>
 
-      <div className="items-left">
-        {tasks.length} items left
-      </div>
+      {currentUser && (
+        <div className="items-left">
+          {tasks.length} items left — user: <strong>{currentUser}</strong>
+        </div>
+      )}
     </div>
   );
 }
 
 export default ToDoList;
-
-// add a res status and catch err
 
