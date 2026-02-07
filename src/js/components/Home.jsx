@@ -1,6 +1,6 @@
 import React from "react";
 import ToDoList from "./ToDoList";
-//include images into your bundle
+import ContactForm from "./ContactForm";
 
 //create your first component
 const Home = () => {
@@ -9,6 +9,7 @@ const Home = () => {
 		<div className="text-center">
 			<h1>todos</h1>
             <ToDoList />
+			<ContactForm />
 		</div>
 		</>
 		
